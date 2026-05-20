@@ -1,0 +1,638 @@
+:root {
+    --primary: #ff4757;
+    --secondary: #2f3542;
+    --accent: #ffa502;
+    --gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+
+body {
+    background: var(--gradient);
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+}
+
+#main-app {
+    width: 95%;
+    max-width: 500px;
+    height: 92dvh;
+    background: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    overflow-y: auto;
+    position: relative;
+    padding: 20px;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+}
+
+.page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: slideIn 0.5s ease;
+    padding-bottom: 30px;
+}
+
+.page.active { display: flex; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.next-btn { background: var(--primary); color: white; padding: 12px 25px; margin: 10px; }
+.next-btn:hover { transform: scale(1.05); background: #ff6b81; }
+
+.back-btn { background: #747d8c; color: white; padding: 12px 25px; margin: 10px; }
+
+.big-btn { font-size: 1.2rem; padding: 15px 40px; border-radius: 50px; }
+
+.music-btn {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: skew(0deg) !important; /* Keep icon button straight */
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.music-btn:hover {
+    transform: scale(1.1) !important;
+}
+
+.music-btn span {
+    transform: skew(0deg) !important;
+}
+
+#global-controls.bottom-left {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2000;
+}
+
+/* Adjust map container to not overlap music icon on mobile */
+#vambu-map-container {
+    left: 60%; /* Push map slightly to the right */
+}
+
+/* Page Specifics */
+.hero-visual { font-size: 5rem; margin: 30px 0; }
+.emoji-float { display: inline-block; animation: float 3s infinite ease-in-out; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+.warning-box { border: 4px dashed red; padding: 20px; border-radius: 15px; }
+.warning-icon { font-size: 3rem; }
+/* --- Advanced Loader (Uiverse.io by andrew-manzyk) --- */
+.loading-area {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.loader {
+  --main-size: 2.5em; /* Adjusted for mobile fit */
+  --text-color: #ff4757;
+  --shine-color: rgba(255, 71, 87, 0.2);
+  --shadow-color: #747d8c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  position: relative;
+  font-size: var(--main-size);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-color);
+  width: 7.3em;
+  height: 1.2em;
+  filter: drop-shadow(0 0 0.05em var(--shine-color));
+}
+
+.loader .text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  position: absolute;
+}
+
+.loader .text:nth-child(1) { clip-path: polygon(0% 0%, 11.11% 0%, 11.11% 100%, 0% 100%); font-size: calc(var(--main-size) / 20); margin-left: -2.1em; opacity: 0.6; }
+.loader .text:nth-child(2) { clip-path: polygon(11.11% 0%, 22.22% 0%, 22.22% 100%, 11.11% 100%); font-size: calc(var(--main-size) / 16); margin-left: -0.98em; opacity: 0.7; }
+.loader .text:nth-child(3) { clip-path: polygon(22.22% 0%, 33.33% 0%, 33.33% 100%, 22.22% 100%); font-size: calc(var(--main-size) / 13); margin-left: -0.33em; opacity: 0.8; }
+.loader .text:nth-child(4) { clip-path: polygon(33.33% 0%, 44.44% 0%, 44.44% 100%, 33.33% 100%); font-size: calc(var(--main-size) / 11); margin-left: -0.05em; opacity: 0.9; }
+.loader .text:nth-child(5) { clip-path: polygon(44.44% 0%, 55.55% 0%, 55.55% 100%, 44.44% 100%); font-size: calc(var(--main-size) / 10); margin-left: 0em; opacity: 1; }
+.loader .text:nth-child(6) { clip-path: polygon(55.55% 0%, 66.66% 0%, 66.66% 100%, 55.55% 100%); font-size: calc(var(--main-size) / 11); margin-left: 0.05em; opacity: 0.9; }
+.loader .text:nth-child(7) { clip-path: polygon(66.66% 0%, 77.77% 0%, 77.77% 100%, 66.66% 100%); font-size: calc(var(--main-size) / 13); margin-left: 0.33em; opacity: 0.8; }
+.loader .text:nth-child(8) { clip-path: polygon(77.77% 0%, 88.88% 0%, 88.88% 100%, 77.77% 100%); font-size: calc(var(--main-size) / 16); margin-left: 0.98em; opacity: 0.7; }
+.loader .text:nth-child(9) { clip-path: polygon(88.88% 0%, 100% 0%, 100% 100%, 88.88% 100%); font-size: calc(var(--main-size) / 20); margin-left: 2.1em; opacity: 0.6; }
+
+.loader .text span { animation: scrolling 2s cubic-bezier(0.1, 0.6, 0.9, 0.4) infinite, shadow 2s cubic-bezier(0.1, 0.6, 0.9, 0.4) infinite; }
+.loader .text:nth-child(1) span { background: linear-gradient(to right, var(--text-color) 4%, var(--shadow-color) 7%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(2) span { background: linear-gradient(to right, var(--text-color) 9%, var(--shadow-color) 13%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(3) span { background: linear-gradient(to right, var(--text-color) 15%, var(--shadow-color) 18%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(4) span { background: linear-gradient(to right, var(--text-color) 20%, var(--shadow-color) 23%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(6) span { background: linear-gradient(to right, var(--shadow-color) 29%, var(--text-color) 32%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(7) span { background: linear-gradient(to right, var(--shadow-color) 34%, var(--text-color) 37%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(8) span { background: linear-gradient(to right, var(--shadow-color) 39%, var(--text-color) 42%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+.loader .text:nth-child(9) span { background: linear-gradient(to right, var(--shadow-color) 45%, var(--text-color) 48%); background-size: 200% auto; background-clip: text; -webkit-background-clip: text; color: transparent; }
+
+.loader .line { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; height: 0.05em; width: calc(var(--main-size) / 2); margin-top: 0.9em; border-radius: 0.05em; }
+.loader .line::before { content: ""; position: absolute; height: 100%; width: 100%; background-color: var(--text-color); opacity: 0.3; }
+.loader .line::after { content: ""; position: absolute; height: 100%; width: 100%; background-color: var(--text-color); border-radius: 0.05em; transform: translateX(-90%); animation: wobble 2s cubic-bezier(0.5, 0.8, 0.5, 0.2) infinite; }
+
+@keyframes wobble { 0%, 100% { transform: translateX(-90%); } 50% { transform: translateX(90%); } }
+@keyframes scrolling { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes shadow { 0% { background-position: -98% 0; } 100% { background-position: 102% 0; } }
+
+.button-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.roast-trigger { background: #f1f2f6; border: 2px solid var(--primary); padding: 15px; border-radius: 10px; font-size: 0.8rem; }
+
+.cert-border { border: 10px double var(--accent); padding: 20px; background: #fffcf0; position: relative; }
+.stats { text-align: left; margin: 15px 0; }
+.stats span { color: var(--primary); font-weight: 900; }
+.stamp-img { position: absolute; bottom: 10px; right: 10px; color: #d63031; border: 5px solid #d63031; padding: 5px; transform: rotate(-15deg); font-weight: 900; font-size: 1.2rem; animation: stampPop 0.3s forwards; }
+@keyframes stampPop { from { transform: scale(2) rotate(0); opacity: 0; } to { transform: scale(1) rotate(-15deg); opacity: 1; } }
+
+#game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.game-box { height: 70px; background: #f1f2f6; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; }
+
+.quiz-opt { width: 100%; background: white; border: 2px solid var(--primary); padding: 12px; margin: 5px 0; border-radius: 10px; cursor: pointer; }
+
+.gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.gift-item { font-size: 3rem; cursor: pointer; transition: 0.3s; }
+.gift-item:hover { transform: scale(1.2); }
+
+.machine-container { background: #2f3542; color: white; padding: 20px; border-radius: 15px; }
+#roast-display-card { height: 100px; background: white; color: #2f3542; padding: 15px; margin: 15px 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; border-left: 10px solid var(--primary); }
+
+.letter-content .bubble { background: var(--primary); color: white; padding: 12px; border-radius: 15px; margin: 8px 0; position: relative; }
+.meter { width: 100%; height: 25px; background: #eee; border-radius: 15px; overflow: hidden; }
+.meter-fill { width: 100%; height: 100%; background: linear-gradient(to right, yellow, orange, red); animation: fillMeter 2s; color: white; font-weight: 900; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+@keyframes fillMeter { from { width: 0; } to { width: 100%; } }
+
+/* Global Popup */
+.overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; justify-content: center; align-items: center; }
+.dialog-box { background: white; padding: 30px; border-radius: 20px; width: 80%; max-width: 350px; text-align: center; border: 5px solid var(--accent); animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes popUp { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hidden { display: none !important; }
+
+.shake-anim { animation: shake 0.5s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+.bounce-anim { animation: bounce 1s infinite; }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
+
+/* --- Advanced Animations & Effects --- */
+
+#bg-animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-bg-emoji {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.2;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(110vh) rotate(0deg); }
+    to { transform: translateY(-10vh) rotate(360deg); }
+}
+
+/* Page Transition: Slide & Scale */
+.page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: slideScaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding-bottom: 30px;
+}
+
+@keyframes slideScaleIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(50px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Button: Skewed Style (Uiverse.io by mrhyddenn) */
+button {
+  background: #fff;
+  border: none;
+  padding: 10px 20px;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skew(-21deg);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  box-shadow: 5px 5px 0px var(--secondary);
+  margin: 10px;
+  z-index: 1;
+}
+
+button span {
+  display: inline-block;
+  transform: skew(21deg);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  left: 0;
+  background: var(--secondary);
+  opacity: 0;
+  z-index: -1;
+  transition: all 0.5s;
+}
+
+button:hover {
+  color: #fff;
+  transform: skew(-21deg) translateY(-3px);
+  box-shadow: 8px 8px 0px var(--primary);
+}
+
+button:hover::before {
+  left: 0;
+  right: 0;
+  opacity: 1;
+}
+
+button:active {
+  transform: skew(-21deg) translateY(2px);
+  box-shadow: 2px 2px 0px var(--primary);
+}
+
+/* Custom Overrides for Primary/Next buttons */
+.next-btn, .primary-btn, .machine-btn, .stamp-btn {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.big-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+}
+
+/* --- Plan 8: Interactive Summary Card --- */
+.summary-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid var(--primary);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    width: 100%;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: rotate(-1deg);
+}
+
+.checklist {
+    text-align: left;
+    margin-top: 15px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--secondary);
+    animation: itemSlide 0.5s forwards;
+    opacity: 0;
+}
+
+@keyframes itemSlide {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.check-icon { color: #2ecc71; font-size: 1.2rem; }
+
+/* --- Plan 4: Message Fly-out Animation --- */
+.fly-out {
+    animation: planeFly 1.5s forwards cubic-bezier(0.47, 0, 0.745, 0.715);
+}
+
+@keyframes planeFly {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    20% { transform: translate(-20px, 10px) rotate(-10deg); }
+    100% { transform: translate(500px, -500px) rotate(45deg) scale(0.5); opacity: 0; }
+}
+
+/* Success Modal */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(37, 211, 102, 0.9);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.medal-icon { font-size: 5rem; margin-bottom: 20px; animation: medalBounce 1s infinite alternate; }
+@keyframes medalBounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+  font-family: inherit;
+  font-size: 18px;
+  background: #25D366; /* WhatsApp Green */
+  color: white;
+  padding: 0.7em 1.2em;
+  padding-left: 0.9em;
+  display: flex;
+  align-items: center;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+  transform: skew(0deg); /* Reset skew for this specific button */
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  width: auto;
+}
+
+.whatsapp-send-btn span {
+  display: block;
+  margin-left: 0.3em;
+  transition: all 0.3s ease-in-out;
+  transform: skew(0deg); /* Reset skew for text */
+}
+
+.whatsapp-send-btn svg {
+  display: block;
+  transform-origin: center center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.whatsapp-send-btn:hover {
+  background: #128C7E;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.whatsapp-send-btn:hover .svg-wrapper {
+  animation: fly-1 0.6s ease-in-out infinite alternate;
+}
+
+.whatsapp-send-btn:hover svg {
+  transform: translateX(2.5em) rotate(45deg) scale(1.1);
+}
+
+.whatsapp-send-btn:hover span {
+  transform: translateX(10em);
+}
+
+.whatsapp-send-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes fly-1 {
+  from { transform: translateY(0.1em); }
+  to { transform: translateY(-0.1em); }
+}
+
+/* Custom Reset for Skew on Specific Buttons if needed */
+.whatsapp-send-btn::before {
+    display: none; /* Disable the skew background effect */
+}
+
+/* Card: Hover Shine & Shake */
+.meme-card, .warning-box, .cert-border, .machine-container {
+    transition: all 0.3s ease;
+}
+
+.meme-card:hover {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Confetti Burst Particle */
+.confetti-particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Intensity Meter Pulse */
+.meter-fill {
+    position: relative;
+}
+
+.meter-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.2);
+    animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scaleX(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* --- Plan 5: Vambu Progress Map --- */
+#vambu-map-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 8px 15px;
+    border-radius: 50px;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+.map-dot {
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+    opacity: 0.5;
+}
+.map-dot.active {
+    opacity: 1;
+    background: var(--primary);
+    transform: scale(1.3);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* --- Plan 1: Question Bounce --- */
+.q-bounce {
+    animation: qBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes qBounce {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Plan 4 & 6: Reaction Particle --- */
+.reaction-particle {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+/* --- Plan 8: Boss Level Meter --- */
+#boss-level-container {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 15px;
+    border: 3px solid var(--accent);
+}
+.boss-meter {
+    width: 100%;
+    height: 30px;
+    background: #eee;
+    border-radius: 15px;
+    margin-top: 10px;
+    overflow: hidden;
+    position: relative;
+}
+.boss-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: white;
+    font-size: 0.8rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* --- Plan 5: Micro-Interaction Ripples --- */
+#ripple-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+.ripple {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleEffect 0.6s ease-out;
+}
+@keyframes rippleEffect {
+    to { transform: scale(100); opacity: 0; }
+}
+
+/* --- Plan 2 & 7: Tilt & Shine --- */
+.shiny-text {
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.8) 50%, transparent 70%);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    transition: background-position 0.1s;
+}
+
+.tilt-card {
+    transition: transform 0.1s;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* --- Plan 6: Floating Bubble Chat --- */
+.bubble {
+    border-radius: 20px 20px 20px 0 !important;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    animation: bubblePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes bubblePop {
+    from { transform: scale(0.5) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* --- Plan 9: Liquid Page Transitions --- */
+#main-app {
+    filter: url('#liquid-filter');
+}
+
+/* --- Plan 10: Beat Reactive Pulse --- */
+.beat-pulse {
+    animation: beatPulse 0.5s infinite alternate;
+}
+@keyframes beatPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* Swipe Area Detection (Invisible) */
+.swipe-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 500;
+    pointer-events: none;
+}

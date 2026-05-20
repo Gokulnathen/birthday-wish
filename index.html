@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Priya Akka! | Thambi's Comedy Roast</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Global Background Elements -->
+    <div id="bg-animation-container"></div>
+    <div id="ripple-container"></div>
+    <!-- Plan: Mobile Notch & Safe Area Support -->
+    <div id="vambu-map-container" class="safe-bottom">
+        <div class="map-dot active" data-page="1"></div>
+        <div class="map-dot" data-page="2"></div>
+        <div class="map-dot" data-page="3"></div>
+        <div class="map-dot" data-page="4"></div>
+        <div class="map-dot" data-page="5"></div>
+        <div class="map-dot" data-page="6"></div>
+        <div class="map-dot" data-page="7"></div>
+        <div class="map-dot" data-page="8"></div>
+        <div class="map-dot" data-page="9"></div>
+        <div class="map-dot" data-page="10"></div>
+    </div>
+
+    <!-- Global Audio Control -->
+    <div id="global-controls" class="bottom-left">
+        <button id="music-toggle" class="music-btn">
+            <span class="icon">🎵</span>
+            <span class="text">Music: OFF</span>
+        </button>
+    </div>
+
+    <div id="main-app">
+
+        <!-- PAGE 1: Grand Entry -->
+        <section id="page-1" class="page active">
+            <div class="confetti-canvas"></div>
+            <div class="content">
+                <h1 class="bounce-anim shiny-text">Happy Birthday Priya Akka! 🎂</h1>
+                <p class="tagline">Gokul thambi-oda exclusive birthday roast website idhu! 🔥</p>
+                <div class="hero-visual">
+                    <span class="emoji-large">🎂</span>
+                    <span class="emoji-float">🎈</span>
+                    <span class="emoji-float delay-1">🎉</span>
+                </div>
+                <button class="next-btn big-btn" onclick="nextPage(2, event)">
+                    <span>Surprise open pannalama?</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 2: Comedy Warning -->
+        <section id="page-2" class="page">
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <h2>DANGER: ROAST ZONE!</h2>
+                <p>Indha website full-ah unna vambu panna dhaan design panni irukken.</p>
+                <p>Priya akka, kovam vandha oru piece cake sapdu... calm aagidu!</p>
+                <p>Inniku nee birthday queen dhaan, aana Gokul kitta roast-la irundhu escape illa!</p>
+                <div class="loading-area">
+                    <div class="loader">
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="text"><span>Loading</span></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+                <button class="next-btn" onclick="nextPage(3, event)">
+                    <span>Roast-ku Naan Ready!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 3: Vambu Blast Room -->
+        <section id="page-3" class="page">
+            <h2>Vambu Blast Room 💥</h2>
+            <p>Indha button-ah thotta Priya akka-ku "Sema Kaduppu" aagum!</p>
+            <div class="button-grid">
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Akka Kovam', event)"><span>Akka 'Sema Kaduppu' Mode 😤</span></button>
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Cake Demand', event)"><span>Cake 'Hungry' Mode 🍰</span></button>
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Gift Expectation', event)"><span>Gift 'Kekkuradhu' Mode 🎁</span></button>
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Budget Damage', event)"><span>Thambi '0 Balance' Mode 💸</span></button>
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Attitude', event)"><span>Queen 'Over Vibe' Mode 😎</span></button>
+                <button class="roast-trigger tilt-card" onclick="blastRoast('Boss Mode', event)"><span>Family 'Terror' Mode 👑</span></button>
+            </div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(2)"><span>Back</span></button>
+                <button class="next-btn" onclick="nextPage(4, event)"><span>Certificate-ku Polama?</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: Roast Certificate -->
+        <section id="page-4" class="page">
+            <div class="cert-container">
+                <div class="cert-border">
+                    <h3>Official Vambu Certificate</h3>
+                    <p>This certificate confirms that <strong>Priya Akka</strong> is officially the Family Boss and Unofficial Comedy Piece.</p>
+                    <div class="stats">
+                        <p>🔥 Kovam Level: <span>Infinity %</span></p>
+                        <p>🗣️ Thambi-ah Thittum Skill: <span>GOAT Level</span></p>
+                        <p>🍰 Cake Claim Speed: <span>5G Network</span></p>
+                        <p>🎁 Gift Expectation: <span>Sema Greedy</span></p>
+                    </div>
+                    <div id="stamp-area"></div>
+                    <button class="stamp-btn" onclick="applyStamp()">Certificate stamp podu</button>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(3)">Back</button>
+                <button class="next-btn" onclick="nextPage(5)">Cake Finder Game</button>
+            </div>
+        </section>
+
+        <!-- PAGE 5: Cake Finder Game -->
+        <section id="page-5" class="page">
+            <h2>Find the Cake, Priya Akka! 🕵️‍♀️</h2>
+            <p>Enga cake? Kandupidi!</p>
+            <div id="game-grid"></div>
+            <div id="game-status"></div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(4)"><span>Back</span></button>
+                <button id="game-next" class="next-btn hidden" onclick="nextPage(6)"><span>Next Game-ku Polaama?</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 6: Sema Kaduppu Game -->
+        <section id="page-6" class="page">
+            <h2>Sema Kaduppu Game 🧠</h2>
+            <div id="quiz-box">
+                <div id="q-text"></div>
+                <div id="q-options"></div>
+            </div>
+            <div id="quiz-msg"></div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(5)"><span>Back</span></button>
+                <button id="quiz-next" class="next-btn hidden" onclick="nextPage(7)"><span>Gift Surprise!</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 7: Gift Box Surprise -->
+        <section id="page-7" class="page">
+            <h2>Click the Gifts! 🎁</h2>
+            <div class="gift-grid">
+                <div class="gift-item" onclick="openGift(this, 'Unlimited thambi torture! 😂')">🎁</div>
+                <div class="gift-item" onclick="openGift(this, 'Full day birthday queen respect! 👑')">🎁</div>
+                <div class="gift-item" onclick="openGift(this, 'Oru naal thittama irukka try panren! 🙊')">🎁</div>
+                <div class="gift-item" onclick="openGift(this, 'Cake first piece unakku... maybe! 🍰')">🎁</div>
+                <div class="gift-item" onclick="openGift(this, 'Budget illa, but website irukku! 💻')">🎁</div>
+                <div class="gift-item" onclick="openGift(this, 'Roast free, recharge paid! 💸')">🎁</div>
+            </div>
+            <div id="gift-reveal-msg"></div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(6)"><span>Back</span></button>
+                <button class="next-btn" onclick="nextPage(8)"><span>Roast Machine</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 8: Vambu Machine -->
+        <section id="page-8" class="page">
+            <div class="machine-container">
+                <h2>Priya Akka Vambu Generator 🕹️</h2>
+                <div id="roast-display-card">Click for Vambu!</div>
+                <button class="machine-btn" onclick="generateRoast()">Vambu Generate Pannu 🔥</button>
+            </div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(7)"><span>Back</span></button>
+                <button class="next-btn" onclick="nextPage(9)"><span>Full Vambu Letter</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 9: Full Vambu Letter -->
+        <section id="page-9" class="page">
+            <div class="roast-letter">
+                <h2>The Ultimate Vambu Letter 📜</h2>
+                <div class="letter-content">
+                    <p class="bubble">"Priya akka, iniku un birthday-nu vambu panna maaten-nu mattum nenaikaadha."</p>
+                    <p class="bubble delay-1">"Cake cut pannalaam, gift open pannalaam... aana Gokul-oda roast attack-la irundhu escape illa!"</p>
+                    <p class="bubble delay-2">"Family-la boss level nee dhaan. Remote control kooda unna paatha bayappadum!"</p>
+                    <p class="bubble delay-3">"Birthday Queen title unaku official. Aana thambi kitta vambu unlimited!"</p>
+                </div>
+                <div class="intensity-area">
+                    <span>Vambu Intensity:</span>
+                    <div class="meter"><div class="meter-fill">MAXIMUM</div></div>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="back-btn" onclick="nextPage(8)"><span>Back</span></button>
+                <button class="next-btn" onclick="nextPage(10)"><span>Final Celebration!</span></button>
+            </div>
+        </section>
+
+        <!-- PAGE 10: Finale -->
+        <section id="page-10" class="page">
+            <div class="finale-box">
+                <h1 class="zoom-anim">Happy Birthday Priya Akka! 🎊</h1>
+                <p>Vambu ellam mudinjudhu... Cake start pannalaama?</p>
+                <div class="final-visuals">
+                    <span>🎂</span><span>🎈</span><span>🎉</span><span>🔥</span>
+                </div>
+                <p class="cash-msg">"Gokul thambi side-la website gift ready. Cash gift mattum pending (Life long)!"</p>
+
+                <!-- Plan 8: Interactive Summary Card -->
+                <div id="roast-summary-card" class="summary-card">
+                    <h3>Gokul's Roast Report Card 📋</h3>
+                    <div id="summary-checklist" class="checklist">
+                        <!-- Items injected via JS -->
+                    </div>
+                </div>
+
+                <div id="boss-level-container">
+                    <h3>Priya Akka's Ultimate Rating:</h3>
+                    <div class="boss-meter"><div class="boss-fill">FAMILY BOSS LEVEL MAX</div></div>
+                </div>
+                <div class="finale-btns">
+                    <button class="next-btn" onclick="nextPage(1, event)"><span>Replay Website 🔄</span></button>
+                    <!-- Plan: Animated WhatsApp Send Button (Uiverse.io by adamgiebl) -->
+                    <button class="whatsapp-send-btn" onclick="sendWhatsAppSummary()">
+                        <div class="svg-wrapper-1">
+                            <div class="svg-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="none" d="M0 0h24v24H0z"></path>
+                                    <path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <span>Share on WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Popup Dialog -->
+        <div id="dialog-overlay" class="overlay hidden">
+            <div class="dialog-box">
+                <div id="dialog-emoji">😂</div>
+                <p id="dialog-text"></p>
+                <button class="close-btn" onclick="closeDialog()">Okay-va!</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
